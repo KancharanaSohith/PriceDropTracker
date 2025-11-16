@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Drop Tracker - Find Best Deals</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Price Drop Tracker</h1>
+            <p class="subtitle">Find the best deals across Amazon, Flipkart, Myntra & Ajio</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Category Selection Section -->
+            <section class="category-section">
+                <h2>Select Categories</h2>
+                <div class="category-grid" id="categoryGrid">
+                    <!-- Categories will be loaded dynamically -->
+                </div>
+                <div class="action-buttons">
+                    <button id="selectAllBtn" class="btn btn-secondary">Select All</button>
+                    <button id="clearAllBtn" class="btn btn-secondary">Clear All</button>
+                    <button id="scrapeBtn" class="btn btn-primary">Find Deals</button>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading-indicator hidden">
+                <div class="spinner"></div>
+                <p>Scraping deals from multiple sources...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-header">
+                    <h2>Deals Found</h2>
+                    <div class="results-count">
+                        <span id="resultsCount">0</span> deals available
+                    </div>
+                </div>
+                <div class="filters">
+                    <label>
+                        Sort by:
+                        <select id="sortSelect" class="sort-select">
+                            <option value="discount">Highest Discount</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name">Name: A to Z</option>
+                        </select>
+                    </label>
+                    <label>
+                        Filter by source:
+                        <select id="sourceFilter" class="sort-select">
+                            <option value="all">All Sources</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="deals-grid" id="dealsGrid">
+                    <!-- Deals will be displayed here -->
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <div id="errorSection" class="error-section hidden">
+                <div class="error-message">
+                    <span class="error-icon">⚠️</span>
+                    <p id="errorText"></p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Price Drop Tracker &copy; 2024 | Built with Python, Flask, and Web Scraping</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+
